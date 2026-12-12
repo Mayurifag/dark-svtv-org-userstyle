@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name        Dark svtv.org userstyle
 @namespace   Mayurifag
-@version     3.0.2
+@version     3.0.3
 @homepageURL https://github.com/Mayurifag/dark-svtv-org-userstyle
 @updateURL   https://raw.githubusercontent.com/Mayurifag/dark-svtv-org-userstyle/main/dark-svtv-org.user.css
 @license     MIT
@@ -24,7 +24,9 @@
 
   html,
   main,
-  .page__content-wrap {
+  .page__content-wrap,
+  .page-online,
+  .page-online .page__content-wrap {
     background-color: var(--background-primary);
   }
 
@@ -164,8 +166,8 @@
     background-color: var(--background-3) !important;
   }
 
-  .tag-online .page__content-wrap {
-    background: inherit;
+  .page-template.page-online .online__message-time {
+    opacity: 1;
   }
 
   .online__message-text,
