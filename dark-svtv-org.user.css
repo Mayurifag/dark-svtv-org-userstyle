@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name        Dark svtv.org userstyle
 @namespace   Mayurifag
-@version     3.0.3
+@version     3.0.4
 @homepageURL https://github.com/Mayurifag/dark-svtv-org-userstyle
 @updateURL   https://raw.githubusercontent.com/Mayurifag/dark-svtv-org-userstyle/main/dark-svtv-org.user.css
 @license     MIT
@@ -10,101 +10,64 @@
 
 @-moz-document domain("svtv.org") {
   :root {
-    --background-primary: #000;
-    --background-secondary: #1e1c1c;
-    --background-3: #282828;
-    --text-primary: #fff;
-    --text-secondary: #939393;
-    --accent: #fed27a;
-    --thread: #f7931a;
-    --opinions: #7aefff;
-    --selection-background: rgb(255 187 66 / 27%);
-    --backward-cards-background-color: rgb(255 255 255 / 12%);
+    --page-canvas: #000;
+    --slide-border: rgb(255 255 255 / 12%);
+    --donation-red: #bd3030;
+    --donation-blue: #176dbb;
+
+    background-color: var(--page-canvas);
   }
 
-  html,
-  main,
   .page__content-wrap,
+  .page-template.page-jobs,
   .page-online,
   .page-online .page__content-wrap {
     background-color: var(--background-primary);
   }
 
-  .card-news__title,
-  .card-thread__title {
-    color: var(--text-primary);
-    background-color: inherit;
-  }
-
-  .block-cards__button {
+  .block-cards__button,
+  .post-fullpage-support .post-fullpage-support__support-button {
     background-color: var(--accent);
     color: var(--background-secondary);
   }
 
-  .post-fullpage__title,
+  .card-news__title,
+  .card-thread__title,
+  .post-fullpage__header,
   .block-cards__title,
-  .author-header__name,
+  .author-list__title,
+  .author-block,
+  .author-header,
   .container__title,
-  .sb-currency__value,
-  .sb-currency__token,
-  a .sb-footer__header span {
+  .sb-online__heading,
+  .sb-footer a {
     color: var(--text-primary);
   }
 
-  .card-news__category {
-    color: var(--accent);
-    background-color: inherit;
-  }
-
-  .card-news__content,
+  .card-news,
   .card-thread__content,
-  .post-fullpage__title-info,
-  .post-donation__header,
-  .post-donation__crypto-name,
-  .sb-currency__items {
+  .page-gas__social {
     background-color: var(--background-secondary);
   }
 
-  .card-thread__category {
-    color: var(--thread);
-    background-color: inherit;
+  .card-news {
+    border-color: var(--background-secondary);
   }
 
-  .thread-blob,
-  .thread-blob p,
-  .thread-blob::after,
-  .card-opinions__text,
-  .card-opinions__person-name,
-  .card-opinions__date,
-  .post-card-notice--red-shield,
-  .post-card-notice--red-shield .post-card-notice__description,
-  .post-jobs-item {
-    background-color: var(--background-3);
+  .card-opinions__category {
+    color: var(--opinions);
+  }
+
+  .card-translations__category {
+    --translation: #629fff;
   }
 
   .thread-blob__date {
-    background-color: var(--background-3);
     color: var(--accent);
     font-weight: 400;
     opacity: 0.9;
   }
 
-  .card-opinions__category {
-    background-color: var(--background-3);
-    color: var(--opinions);
-  }
-
-  .block-cards__item-width-1-5 {
-    color: var(--background-3);
-    background-color: inherit;
-  }
-
-  .page__footer-wrap {
-    box-shadow: inherit;
-  }
-
-  .banner__navigation-text,
-  .banner__navigation-date,
   .author-template .page__footer-wrap,
   .page--is-post-donation .page__footer-wrap {
     background-color: inherit;
@@ -114,76 +77,61 @@
     display: none;
   }
 
-  .sb-footer__text,
-  .post-fullpage__content p {
-    background-color: var(--background-secondary);
+  .sidebars__block > .sb-footer,
+  .sidebars__block > .sb-online,
+  .sidebars__block > .sb-currency {
+    background: var(--background-secondary);
     color: var(--text-primary);
-  }
-
-  .sb-footer {
-    background-color: var(--background-secondary);
-    color: var(--text-primary);
-    border-color: var(--background-secondary) !important;
-  }
-
-  .card-news {
-    background-color: inherit;
     border-color: var(--background-secondary);
   }
 
   .card-news__date,
   .card-thread__date,
-  .author-header__description,
-  .online__message-time,
-  .page-gas__social-text {
+  .page-template.page-online .online__message-time {
+    color: var(--text-secondary);
+    opacity: 1;
+  }
+
+  .page-gas__social-text,
+  .search-bar__search-input::placeholder,
+  .slide-thread__content__footer {
     color: var(--text-secondary);
   }
 
-  .post-fullpage__content {
-    background-color: var(--background-secondary) !important;
+  .post-fullpage__content:not(.page-gas),
+  .page-template.page-online .block-cards__item,
+  .sb-online__item {
+    background-color: var(--background-secondary);
     color: var(--text-primary);
   }
 
-  .post-card-notice--tor .post-card-notice__description {
-    background-color: inherit !important;
-  }
-
-  .sb-currency {
-    background-color: var(--background-secondary);
-    border-color: var(--background-secondary) !important;
-  }
-
-  .sb-currency__token--btc {
-    color: var(--thread);
-    opacity: 1;
-  }
-
-  .sb-currency__arrow {
-    vertical-align: inherit;
-  }
-
-  .post-jobs-item__paragraph {
-    background-color: var(--background-3) !important;
-  }
-
-  .page-template.page-online .online__message-time {
-    opacity: 1;
-  }
-
-  .online__message-text,
-  .sb-online__item {
+  .post-fullpage-support {
     background: var(--background-secondary);
     color: var(--text-primary);
   }
 
-  .block-cards__item {
-    background: var(--background-secondary) !important;
+  .post-donation__button,
+  .donate-banner__button.button--light-red {
+    background-color: var(--donation-red);
   }
 
-  .sb-online {
-    background: var(--background-secondary) !important;
-    color: var(--text-primary);
-    border-color: var(--background-secondary) !important;
+  .post-donation__button--tg,
+  .donate-banner__button.button--blue {
+    background-color: var(--donation-blue);
+  }
+
+  .post-donation__crypto-code {
+    color: var(--text-4);
+  }
+
+  .page-gas__source,
+  .sb-currency__token,
+  .sb-footer-links__info-link {
+    opacity: 1;
+  }
+
+  .sb-currency__arrow {
+    vertical-align: middle;
   }
 
   .sb-online__show-all-button {
@@ -191,21 +139,40 @@
     color: var(--thread);
   }
 
-  .sb-online__show-all-button::selection {
-    background-color: var(--selection-background);
-  }
-
+  .thread-blob,
+  .thread-blob::after,
+  .post-card-notice--vpn,
+  .post-jobs-item,
   .sb-online__item:hover {
     background-color: var(--background-3);
   }
 
-  .post-fullpage__content.page-gas {
-    background-color: transparent !important;
+  .page-gas {
+    margin-inline: 0;
+    container-type: inline-size;
   }
 
-  .page-gas__social-list,
-  .page-gas__social {
-    background: var(--background-secondary);
+  .page-gas__total-sum {
+    font-size: min(1em, 10cqi);
+  }
+
+  .page-gas__items {
+    padding-inline: 0;
+  }
+
+  .search-bar__right {
+    flex: none;
+  }
+
+  .search-bar__search-input {
+    flex-grow: 1;
+    width: 0;
+    margin-inline: 4px;
+  }
+
+  .search-bar__search-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .slide-thread__content {
@@ -215,12 +182,7 @@
 
   .slide-thread::after,
   .slide-thread::before {
-    background-color: var(--background-3) !important;
-    border-color: var(--backward-cards-background-color);
-  }
-
-  .slide-thread__content__footer {
-    color: var(--text-primary);
-    opacity: 0.5;
+    background-color: var(--background-3);
+    border-color: var(--slide-border);
   }
 }
