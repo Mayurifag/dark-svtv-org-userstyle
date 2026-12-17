@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name        Dark svtv.org userstyle
 @namespace   Mayurifag
-@version     3.0.4
+@version     3.0.5
 @homepageURL https://github.com/Mayurifag/dark-svtv-org-userstyle
 @updateURL   https://raw.githubusercontent.com/Mayurifag/dark-svtv-org-userstyle/main/dark-svtv-org.user.css
 @license     MIT
@@ -42,6 +42,10 @@
   .sb-online__heading,
   .sb-footer a {
     color: var(--text-primary);
+  }
+
+  .container__code {
+    font-size: min(200px, 50vw);
   }
 
   .card-news,
@@ -108,6 +112,10 @@
   .post-fullpage-support {
     background: var(--background-secondary);
     color: var(--text-primary);
+  }
+
+  .post-donation__title {
+    font-size: min(32px, 8.5vw);
   }
 
   .post-donation__button,
